@@ -1,0 +1,27 @@
+﻿<Window x:Class="kurs55.CreatePostavWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:kurs55"
+        mc:Ignorable="d"
+        Background="{StaticResource BackgroundBrush}"
+        Title="CreatePostavWindow" Height="380" Width="450">
+    <Grid>
+        <StackPanel Margin="30">
+            <TextBlock x:Name="postavHeader" Text="Добавление поставщика" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   Foreground="{StaticResource PrimaryBrush}"
+                   Margin="0,0,0,20"/>
+            <TextBox x:Name="postavName_txt" Tag="Название компании" Margin="0,0,0,15"/>
+            <TextBox x:Name="postavAddress_txt" Tag="Адрес" Margin="0,0,0,15"/>
+            <TextBox x:Name="postavOpisanie_txt" Tag="Описание"  Margin="0,0,0,25"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" Click="BtnCancel_Click" Background="{StaticResource BackgroundBrush}" Foreground="blue" Margin="0,0,10,0"/>
+                <Button x:Name="Create_btn" Content="Создать" Click="buttonCreateClick"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

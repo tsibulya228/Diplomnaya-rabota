@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3c93bb2992284bc9a2726ba1189f4e79" Name="Diagram1">
+        <EntityTypeShape EntityType="stroikaModel.category" Width="1.5" PointX="3" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="stroikaModel.Client" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="stroikaModel.employee" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="stroikaModel.Postavschiki" Width="1.5" PointX="3" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="stroikaModel.Role" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="stroikaModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="stroikaModel.Tovari" Width="1.5" PointX="5.25" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="stroikaModel.Zakaz_items" Width="1.5" PointX="7.5" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="stroikaModel.Zakazi" Width="1.5" PointX="5.25" PointY="1.125" IsExpanded="true" />
+        <AssociationConnector Association="stroikaModel.FK_Tovari_category" ManuallyRouted="false" />
+        <AssociationConnector Association="stroikaModel.FK_Zakazi_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="stroikaModel.FK_employee_Role" ManuallyRouted="false" />
+        <AssociationConnector Association="stroikaModel.FK_Zakazi_employee" ManuallyRouted="false" />
+        <AssociationConnector Association="stroikaModel.FK_Tovari_Postavschiki" ManuallyRouted="false" />
+        <AssociationConnector Association="stroikaModel.FK_Zakaz_items_Tovari1" ManuallyRouted="false" />
+        <AssociationConnector Association="stroikaModel.FK_Zakaz_items_Zakazi1" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="stroikaModel.OrderStatus" Width="1.5" PointX="7.375" PointY="7.875" />
+        <AssociationConnector Association="stroikaModel.FK_Zakazi_OrderStatus" />
+        <EntityTypeShape EntityType="stroikaModel.EdDelRep" Width="1.5" PointX="5.25" PointY="13.5" />
+        <AssociationConnector Association="stroikaModel.FK_EdDelRep_employee" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,708 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище stroikaModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="category">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Client">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+          <Property Name="surname" Type="nvarchar" MaxLength="50" />
+          <Property Name="otchestvo" Type="nvarchar" MaxLength="50" />
+          <Property Name="address" Type="nvarchar" MaxLength="50" />
+          <Property Name="phone" Type="nvarchar" MaxLength="50" />
+          <Property Name="inn" Type="nvarchar" MaxLength="50" />
+          <Property Name="email" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="EdDelRep">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="table_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="date_update" Type="datetime" />
+          <Property Name="deistv_name" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="employee">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="emp_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="emp_surname" Type="nvarchar" MaxLength="50" />
+          <Property Name="emp_otchestvo" Type="nvarchar" MaxLength="50" />
+          <Property Name="login" Type="nvarchar" MaxLength="50" />
+          <Property Name="password" Type="nvarchar" MaxLength="500" />
+          <Property Name="role_id" Type="int" Nullable="false" />
+          <Property Name="isDeleted" Type="bit" />
+        </EntityType>
+        <EntityType Name="OrderStatus">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="status_name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Postavschiki">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name_company" Type="nvarchar" MaxLength="50" />
+          <Property Name="adress" Type="nvarchar" MaxLength="50" />
+          <Property Name="opisanie" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="role_name" Type="nvarchar" MaxLength="70" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Tovari">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name_tovar" Type="nvarchar" MaxLength="100" />
+          <Property Name="count" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="description" Type="nvarchar" MaxLength="200" />
+          <Property Name="id_category" Type="int" Nullable="false" />
+          <Property Name="id_postavschika" Type="int" Nullable="false" />
+          <Property Name="price" Type="int" />
+        </EntityType>
+        <EntityType Name="Zakaz_items">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_tovar" Type="int" Nullable="false" />
+          <Property Name="id_zakaz" Type="int" Nullable="false" />
+          <Property Name="count_tovar" Type="int" />
+        </EntityType>
+        <EntityType Name="Zakazi">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_client" Type="int" Nullable="false" />
+          <Property Name="id_employee" Type="int" Nullable="false" />
+          <Property Name="full_price" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="date_zakaz" Type="datetime" />
+          <Property Name="status_id" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_EdDelRep_employee">
+          <End Role="employee" Type="Self.employee" Multiplicity="1" />
+          <End Role="EdDelRep" Type="Self.EdDelRep" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employee">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="EdDelRep">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_employee_Role">
+          <End Role="Role" Type="Self.Role" Multiplicity="1" />
+          <End Role="employee" Type="Self.employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="employee">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovari_category">
+          <End Role="category" Type="Self.category" Multiplicity="1" />
+          <End Role="Tovari" Type="Self.Tovari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="category">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Tovari">
+              <PropertyRef Name="id_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovari_Postavschiki">
+          <End Role="Postavschiki" Type="Self.Postavschiki" Multiplicity="1" />
+          <End Role="Tovari" Type="Self.Tovari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Postavschiki">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Tovari">
+              <PropertyRef Name="id_postavschika" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_items_Tovari1">
+          <End Role="Tovari" Type="Self.Tovari" Multiplicity="1" />
+          <End Role="Zakaz_items" Type="Self.Zakaz_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tovari">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakaz_items">
+              <PropertyRef Name="id_tovar" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_items_Zakazi1">
+          <End Role="Zakazi" Type="Self.Zakazi" Multiplicity="1" />
+          <End Role="Zakaz_items" Type="Self.Zakaz_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zakazi">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakaz_items">
+              <PropertyRef Name="id_zakaz" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazi_Client">
+          <End Role="Client" Type="Self.Client" Multiplicity="1" />
+          <End Role="Zakazi" Type="Self.Zakazi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Client">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakazi">
+              <PropertyRef Name="id_client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazi_employee">
+          <End Role="employee" Type="Self.employee" Multiplicity="1" />
+          <End Role="Zakazi" Type="Self.Zakazi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employee">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakazi">
+              <PropertyRef Name="id_employee" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazi_OrderStatus">
+          <End Role="OrderStatus" Type="Self.OrderStatus" Multiplicity="1" />
+          <End Role="Zakazi" Type="Self.Zakazi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderStatus">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakazi">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище stroikaModelContainer">
+          <EntitySet Name="category" EntityType="Self.category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Client" EntityType="Self.Client" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EdDelRep" EntityType="Self.EdDelRep" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="employee" EntityType="Self.employee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderStatus" EntityType="Self.OrderStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Postavschiki" EntityType="Self.Postavschiki" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tovari" EntityType="Self.Tovari" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Zakaz_items" EntityType="Self.Zakaz_items" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Zakazi" EntityType="Self.Zakazi" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_EdDelRep_employee" Association="Self.FK_EdDelRep_employee">
+            <End Role="employee" EntitySet="employee" />
+            <End Role="EdDelRep" EntitySet="EdDelRep" />
+          </AssociationSet>
+          <AssociationSet Name="FK_employee_Role" Association="Self.FK_employee_Role">
+            <End Role="Role" EntitySet="Role" />
+            <End Role="employee" EntitySet="employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovari_category" Association="Self.FK_Tovari_category">
+            <End Role="category" EntitySet="category" />
+            <End Role="Tovari" EntitySet="Tovari" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovari_Postavschiki" Association="Self.FK_Tovari_Postavschiki">
+            <End Role="Postavschiki" EntitySet="Postavschiki" />
+            <End Role="Tovari" EntitySet="Tovari" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_items_Tovari1" Association="Self.FK_Zakaz_items_Tovari1">
+            <End Role="Tovari" EntitySet="Tovari" />
+            <End Role="Zakaz_items" EntitySet="Zakaz_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_items_Zakazi1" Association="Self.FK_Zakaz_items_Zakazi1">
+            <End Role="Zakazi" EntitySet="Zakazi" />
+            <End Role="Zakaz_items" EntitySet="Zakaz_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazi_Client" Association="Self.FK_Zakazi_Client">
+            <End Role="Client" EntitySet="Client" />
+            <End Role="Zakazi" EntitySet="Zakazi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazi_employee" Association="Self.FK_Zakazi_employee">
+            <End Role="employee" EntitySet="employee" />
+            <End Role="Zakazi" EntitySet="Zakazi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazi_OrderStatus" Association="Self.FK_Zakazi_OrderStatus">
+            <End Role="OrderStatus" EntitySet="OrderStatus" />
+            <End Role="Zakazi" EntitySet="Zakazi" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="stroikaModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="category">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Tovari" Relationship="Self.FK_Tovari_category" FromRole="category" ToRole="Tovari" />
+        </EntityType>
+        <EntityType Name="Client">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="surname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="otchestvo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="address" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="inn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Zakazi" Relationship="Self.FK_Zakazi_Client" FromRole="Client" ToRole="Zakazi" />
+        </EntityType>
+        <EntityType Name="employee">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="emp_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="emp_surname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="emp_otchestvo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="password" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="role_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Role" Relationship="Self.FK_employee_Role" FromRole="employee" ToRole="Role" />
+          <NavigationProperty Name="Zakazi" Relationship="Self.FK_Zakazi_employee" FromRole="employee" ToRole="Zakazi" />
+          <Property Name="isDeleted" Type="Boolean" />
+          <NavigationProperty Name="EdDelRep" Relationship="stroikaModel.FK_EdDelRep_employee" FromRole="employee" ToRole="EdDelRep" />
+        </EntityType>
+        <EntityType Name="Postavschiki">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name_company" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Tovari" Relationship="Self.FK_Tovari_Postavschiki" FromRole="Postavschiki" ToRole="Tovari" />
+          <Property Name="adress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="opisanie" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="role_name" Type="String" MaxLength="70" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="employee" Relationship="Self.FK_employee_Role" FromRole="Role" ToRole="employee" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Tovari">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name_tovar" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="count" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="id_category" Type="Int32" Nullable="false" />
+          <Property Name="id_postavschika" Type="Int32" Nullable="false" />
+          <Property Name="price" Type="Int32" />
+          <NavigationProperty Name="category" Relationship="Self.FK_Tovari_category" FromRole="Tovari" ToRole="category" />
+          <NavigationProperty Name="Postavschiki" Relationship="Self.FK_Tovari_Postavschiki" FromRole="Tovari" ToRole="Postavschiki" />
+          <NavigationProperty Name="Zakaz_items" Relationship="Self.FK_Zakaz_items_Tovari1" FromRole="Tovari" ToRole="Zakaz_items" />
+        </EntityType>
+        <EntityType Name="Zakaz_items">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_tovar" Type="Int32" Nullable="false" />
+          <Property Name="id_zakaz" Type="Int32" Nullable="false" />
+          <Property Name="count_tovar" Type="Int32" />
+          <NavigationProperty Name="Tovari" Relationship="Self.FK_Zakaz_items_Tovari1" FromRole="Zakaz_items" ToRole="Tovari" />
+          <NavigationProperty Name="Zakazi" Relationship="Self.FK_Zakaz_items_Zakazi1" FromRole="Zakaz_items" ToRole="Zakazi" />
+        </EntityType>
+        <EntityType Name="Zakazi">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_client" Type="Int32" Nullable="false" />
+          <Property Name="id_employee" Type="Int32" Nullable="false" />
+          <Property Name="full_price" Type="Decimal" Precision="18" Scale="0" />
+          <NavigationProperty Name="Client" Relationship="Self.FK_Zakazi_Client" FromRole="Zakazi" ToRole="Client" />
+          <NavigationProperty Name="employee" Relationship="Self.FK_Zakazi_employee" FromRole="Zakazi" ToRole="employee" />
+          <NavigationProperty Name="Zakaz_items" Relationship="Self.FK_Zakaz_items_Zakazi1" FromRole="Zakazi" ToRole="Zakaz_items" />
+          <Property Name="date_zakaz" Type="DateTime" Precision="3" />
+          <Property Name="status_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="OrderStatus" Relationship="stroikaModel.FK_Zakazi_OrderStatus" FromRole="Zakazi" ToRole="OrderStatus" />
+        </EntityType>
+        <Association Name="FK_Tovari_category">
+          <End Role="category" Type="Self.category" Multiplicity="1" />
+          <End Role="Tovari" Type="Self.Tovari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="category">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Tovari">
+              <PropertyRef Name="id_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazi_Client">
+          <End Role="Client" Type="Self.Client" Multiplicity="1" />
+          <End Role="Zakazi" Type="Self.Zakazi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Client">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakazi">
+              <PropertyRef Name="id_client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_employee_Role">
+          <End Role="Role" Type="Self.Role" Multiplicity="1" />
+          <End Role="employee" Type="Self.employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="employee">
+              <PropertyRef Name="role_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazi_employee">
+          <End Role="employee" Type="Self.employee" Multiplicity="1" />
+          <End Role="Zakazi" Type="Self.Zakazi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employee">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakazi">
+              <PropertyRef Name="id_employee" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovari_Postavschiki">
+          <End Role="Postavschiki" Type="Self.Postavschiki" Multiplicity="1" />
+          <End Role="Tovari" Type="Self.Tovari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Postavschiki">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Tovari">
+              <PropertyRef Name="id_postavschika" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_items_Tovari1">
+          <End Role="Tovari" Type="Self.Tovari" Multiplicity="1" />
+          <End Role="Zakaz_items" Type="Self.Zakaz_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tovari">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakaz_items">
+              <PropertyRef Name="id_tovar" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_items_Zakazi1">
+          <End Role="Zakazi" Type="Self.Zakazi" Multiplicity="1" />
+          <End Role="Zakaz_items" Type="Self.Zakaz_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zakazi">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakaz_items">
+              <PropertyRef Name="id_zakaz" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="stroikaEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="category" EntityType="Self.category" />
+          <EntitySet Name="Client" EntityType="Self.Client" />
+          <EntitySet Name="employee" EntityType="Self.employee" />
+          <EntitySet Name="Postavschiki" EntityType="Self.Postavschiki" />
+          <EntitySet Name="Role" EntityType="Self.Role" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Tovari" EntityType="Self.Tovari" />
+          <EntitySet Name="Zakaz_items" EntityType="Self.Zakaz_items" />
+          <EntitySet Name="Zakazi" EntityType="Self.Zakazi" />
+          <AssociationSet Name="FK_Tovari_category" Association="Self.FK_Tovari_category">
+            <End Role="category" EntitySet="category" />
+            <End Role="Tovari" EntitySet="Tovari" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazi_Client" Association="Self.FK_Zakazi_Client">
+            <End Role="Client" EntitySet="Client" />
+            <End Role="Zakazi" EntitySet="Zakazi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_employee_Role" Association="Self.FK_employee_Role">
+            <End Role="Role" EntitySet="Role" />
+            <End Role="employee" EntitySet="employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazi_employee" Association="Self.FK_Zakazi_employee">
+            <End Role="employee" EntitySet="employee" />
+            <End Role="Zakazi" EntitySet="Zakazi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovari_Postavschiki" Association="Self.FK_Tovari_Postavschiki">
+            <End Role="Postavschiki" EntitySet="Postavschiki" />
+            <End Role="Tovari" EntitySet="Tovari" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_items_Tovari1" Association="Self.FK_Zakaz_items_Tovari1">
+            <End Role="Tovari" EntitySet="Tovari" />
+            <End Role="Zakaz_items" EntitySet="Zakaz_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_items_Zakazi1" Association="Self.FK_Zakaz_items_Zakazi1">
+            <End Role="Zakazi" EntitySet="Zakazi" />
+            <End Role="Zakaz_items" EntitySet="Zakaz_items" />
+          </AssociationSet>
+          <EntitySet Name="OrderStatus" EntityType="stroikaModel.OrderStatus" />
+          <AssociationSet Name="FK_Zakazi_OrderStatus" Association="stroikaModel.FK_Zakazi_OrderStatus">
+            <End Role="OrderStatus" EntitySet="OrderStatus" />
+            <End Role="Zakazi" EntitySet="Zakazi" />
+          </AssociationSet>
+          <EntitySet Name="EdDelRep" EntityType="stroikaModel.EdDelRep" />
+          <AssociationSet Name="FK_EdDelRep_employee" Association="stroikaModel.FK_EdDelRep_employee">
+            <End Role="employee" EntitySet="employee" />
+            <End Role="EdDelRep" EntitySet="EdDelRep" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="OrderStatus">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="status_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Zakazi" Relationship="stroikaModel.FK_Zakazi_OrderStatus" FromRole="OrderStatus" ToRole="Zakazi" />
+        </EntityType>
+        <Association Name="FK_Zakazi_OrderStatus">
+          <End Type="stroikaModel.OrderStatus" Role="OrderStatus" Multiplicity="1" />
+          <End Type="stroikaModel.Zakazi" Role="Zakazi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderStatus">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Zakazi">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="EdDelRep">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="table_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="date_update" Type="DateTime" Precision="3" />
+          <Property Name="deistv_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="employee" Relationship="stroikaModel.FK_EdDelRep_employee" FromRole="EdDelRep" ToRole="employee" />
+        </EntityType>
+        <Association Name="FK_EdDelRep_employee">
+          <End Type="stroikaModel.employee" Role="employee" Multiplicity="1" />
+          <End Type="stroikaModel.EdDelRep" Role="EdDelRep" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="employee">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="EdDelRep">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище stroikaModelContainer" CdmEntityContainer="stroikaEntities1">
+          <EntitySetMapping Name="category">
+            <EntityTypeMapping TypeName="stroikaModel.category">
+              <MappingFragment StoreEntitySet="category">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Client">
+            <EntityTypeMapping TypeName="stroikaModel.Client">
+              <MappingFragment StoreEntitySet="Client">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="surname" ColumnName="surname" />
+                <ScalarProperty Name="otchestvo" ColumnName="otchestvo" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="inn" ColumnName="inn" />
+                <ScalarProperty Name="email" ColumnName="email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="employee">
+            <EntityTypeMapping TypeName="stroikaModel.employee">
+              <MappingFragment StoreEntitySet="employee">
+                <ScalarProperty Name="isDeleted" ColumnName="isDeleted" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="emp_name" ColumnName="emp_name" />
+                <ScalarProperty Name="emp_surname" ColumnName="emp_surname" />
+                <ScalarProperty Name="emp_otchestvo" ColumnName="emp_otchestvo" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Postavschiki">
+            <EntityTypeMapping TypeName="stroikaModel.Postavschiki">
+              <MappingFragment StoreEntitySet="Postavschiki">
+                <ScalarProperty Name="opisanie" ColumnName="opisanie" />
+                <ScalarProperty Name="adress" ColumnName="adress" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name_company" ColumnName="name_company" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Role">
+            <EntityTypeMapping TypeName="stroikaModel.Role">
+              <MappingFragment StoreEntitySet="Role">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="role_name" ColumnName="role_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="stroikaModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tovari">
+            <EntityTypeMapping TypeName="stroikaModel.Tovari">
+              <MappingFragment StoreEntitySet="Tovari">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name_tovar" ColumnName="name_tovar" />
+                <ScalarProperty Name="count" ColumnName="count" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="id_category" ColumnName="id_category" />
+                <ScalarProperty Name="id_postavschika" ColumnName="id_postavschika" />
+                <ScalarProperty Name="price" ColumnName="price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Zakaz_items">
+            <EntityTypeMapping TypeName="stroikaModel.Zakaz_items">
+              <MappingFragment StoreEntitySet="Zakaz_items">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="id_tovar" ColumnName="id_tovar" />
+                <ScalarProperty Name="id_zakaz" ColumnName="id_zakaz" />
+                <ScalarProperty Name="count_tovar" ColumnName="count_tovar" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Zakazi">
+            <EntityTypeMapping TypeName="stroikaModel.Zakazi">
+              <MappingFragment StoreEntitySet="Zakazi">
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+                <ScalarProperty Name="date_zakaz" ColumnName="date_zakaz" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="id_client" ColumnName="id_client" />
+                <ScalarProperty Name="id_employee" ColumnName="id_employee" />
+                <ScalarProperty Name="full_price" ColumnName="full_price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderStatus">
+            <EntityTypeMapping TypeName="stroikaModel.OrderStatus">
+              <MappingFragment StoreEntitySet="OrderStatus">
+                <ScalarProperty Name="status_name" ColumnName="status_name" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EdDelRep">
+            <EntityTypeMapping TypeName="stroikaModel.EdDelRep">
+              <MappingFragment StoreEntitySet="EdDelRep">
+                <ScalarProperty Name="deistv_name" ColumnName="deistv_name" />
+                <ScalarProperty Name="date_update" ColumnName="date_update" />
+                <ScalarProperty Name="table_name" ColumnName="table_name" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
